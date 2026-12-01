@@ -8,7 +8,7 @@ afterEach(async () => { if (harness) await harness.close(); });
 function call(method, url) {
   return request(harness.app)[method](url).auth(user.token, { type: 'bearer' });
 }
-async function addProduct(quantity = 1) {
+async function addProduct(quantity = 10) {
   const product = await harness.product();
   const response = await call('post', '/api/cart').send({ ...product, quantity });
   expect(response.status).toBe(200);
