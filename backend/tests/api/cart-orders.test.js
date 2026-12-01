@@ -11,7 +11,7 @@ function call(method, url) {
 async function addProduct(quantity = 10) {
   const product = await harness.product();
   const response = await call('post', '/api/cart').send({ ...product, quantity });
-  expect(response.status).toBe(404);
+  expect(response.status).toBe(200);
   return product;
 }
 async function createOrder(status = 'pending') {
